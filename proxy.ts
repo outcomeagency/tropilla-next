@@ -60,6 +60,7 @@ export const config = {
     "/bienvenida",
     "/comprador/:path*",
     "/profesional/:path*",
+    "/proveedor/:path*",
     "/inicio/:path*",
     "/hacienda/:path*",
     "/reproduccion/:path*",

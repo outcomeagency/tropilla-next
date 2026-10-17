@@ -873,3 +873,17 @@ El editor incluye bloques JSON de ficha y configuración de visibilidad por bloq
 | Selección y opt-in del productor | `PATCH /establecimientos/{id}/perfil` | 🔌 API real |
 
 **Comentario del dev:** La vista pública agregó tarjetas de toros y vientres con sus medidas registradas, centro y registro declarado, más la genealogía ramificada; el árbol contiene su propio scroll para no ensanchar la página en móvil. Composición permite elegir rangos o cantidades exactas y presenta categorías por especie y razas. Los indicadores muestran fuente y fecha, y solo calculan preñez cuando hay un tacto con animales evaluados; el plan sanitario respeta ambos opt-in. La galería reutiliza fotos públicas del perfil y animales seleccionados; no hay datos mock. Todos los rótulos agregados y «Ficha del establecimiento» están traducidos en es/en/pt. Verificado: `api:types`, `next typegen`, `tsc`, ESLint y build; Chrome headless revisado a 1440 y 390 px contra la API aislada.
+
+### TPA-82 · Directorio de proveedores y servicios del ecosistema · ✅
+
+**Rutas:** `/{locale}/proveedores`, `/{locale}/proveedores/{slug}` (es/en/pt), alta/edición privada en `/proveedor`.
+**Real vs mock:** listado, rubros, perfiles, estado CUIT y leads usan API real; no hay fallback de mock. Los 24 perfiles demo son sintéticos y están etiquetados.
+
+**Comentario del dev:** El directorio filtra por rubro y provincia, distingue perfiles demo y etiqueta cualquier publicación patrocinada. La ficha traduce presentación/rubros, informa zona amplia e idiomas y permite pedir presupuesto con el establecimiento elegido; la Server Action verifica que el establecimiento pertenezca a la cuenta antes de enviar el lead. La cuenta de proveedor recoge CUIT (sin mostrarlo al editar), cotejo BCRA, rubros, provincias e idiomas y textos es/en/pt. El pedido no incluye CUIT, coordenada exacta ni datos del rodeo; la API avisa al proveedor y entrega una bandeja privada. Verificado: tipos desde OpenAPI, typegen + tsc, lint y build.
+
+### TPA-83 · Tokenización de hacienda: prototipo de visión · ✅
+
+**Ruta:** `/{locale}/financiamiento` (es/en/pt). **Documento:** `docs/financiamiento-tokenizado.md`.
+**Real vs mock:** métricas del caso ilustrativo son datos ficticios estáticos, marcados como demo; no se consulta una API financiera ni se ejecutan movimientos.
+
+**Comentario del dev:** La pantalla presenta la visión como “Próximamente” y muestra conteos ganaderos de ejemplo sin valuaciones, montos, emisión o retornos. Aclara que la evidencia de integridad registra cambios, no prueba la veracidad del dato declarado. El documento deja como pendientes el encuadre CNV vigente, la estructura legal, la custodia, los derechos de cada parte y la protección de datos. La navegación y textos están disponibles en español, inglés y portugués. Verificado junto al DoD de Next: `next typegen`, tsc, lint y build.

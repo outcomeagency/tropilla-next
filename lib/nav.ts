@@ -11,6 +11,7 @@ export type NavIcon =
   | "file"
   | "route"
   | "chart"
+  | "building"
   | "cloud"
   | "leaf"
   | "user"
@@ -35,6 +36,7 @@ export const PANEL_NAV: NavItem[] = [
   { href: "/comercializacion", label: "Comercialización", icon: "chart" },
   { href: "/perfil-publico", label: "Perfil público", icon: "user" },
   { href: "/organizaciones", label: "Organizaciones", icon: "user" },
+  { href: "/proveedor", label: "Cuenta de proveedor", icon: "building" },
 ];
 
 export const PANEL_NAV_FOOTER: NavItem[] = [{ href: "/configuracion", label: "Configuración", icon: "settings" }];

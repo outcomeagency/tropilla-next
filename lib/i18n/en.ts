@@ -9,6 +9,8 @@ export const en: Dictionary = {
   nav: {
     directory: "Directory",
     offers: "Offers",
+    providers: "Suppliers",
+    financing: "Financing vision",
     producers: "For producers",
     login: "Sign in",
     language: "Language",
